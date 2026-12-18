@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX FIT CLUB — Zamonaviy Fitnes va SPA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --neon-green: #b4f82c;
+            --neon-hover: #9be019;
+            --text-main: #ffffff;
+            --text-muted: #a0a0ab;
+            --border-color: #27272e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--neon-green);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-green);
+        }
+
+        .btn {
+            background-color: var(--neon-green);
+            color: #000;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--neon-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+        }
+
+        .btn-outline:hover {
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 0.9)),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            max-width: 800px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--neon-green);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: var(--neon-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+        }
+
+        /* Zones / Gallery */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .zone-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .zone-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-green);
+            box-shadow: 0 10px 25px rgba(180, 248, 44, 0.12);
+        }
+
+        .zone-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .zone-card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .zone-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .zone-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .zone-enter-link {
+            color: var(--neon-green);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Memberships */
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 25px rgba(180, 248, 44, 0.12);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-green);
+            color: #000;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .features-list li i {
+            color: var(--neon-green);
+            margin-right: 10px;
+        }
+
+        /* Queue Booking Section */
+        .queue-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--neon-green);
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .queue-item {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--neon-green);
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .queue-id {
+            font-weight: 800;
+            color: var(--neon-green);
+            font-size: 1.1rem;
+        }
+
+        .delete-btn {
+            background: #ff4d4d22;
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--neon-green);
+            border-radius: 14px;
+            padding: 35px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        /* Zone Detail Modal (Larger) */
+        .zone-modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--neon-green);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 850px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .zone-modal-banner {
+            position: relative;
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 25px 30px;
+        }
+
+        .zone-modal-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20,20,24,1), rgba(20,20,24,0.2));
+        }
+
+        .zone-modal-banner h2 {
+            position: relative;
+            z-index: 1;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .zone-modal-body {
+            padding: 25px 30px 35px;
+        }
+
+        .zone-desc {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.98rem;
+        }
+
+        .sub-sections-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        .sub-sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .sub-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .sub-card:hover {
+            border-color: var(--neon-green);
+        }
+
+        .sub-card i {
+            font-size: 1.4rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .sub-card h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .sub-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        .user-badge {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: #1e1e24;
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--neon-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 850px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+            .queue-container { grid-template-columns: 1fr; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#" class="logo">APEX <span>FIT</span></a>
+        <nav>
+            <a href="#zones">Zallar</a>
+            <a href="#memberships">Abonementlar</a>
+            <a href="#queue">Elektron navbat</a>
+        </nav>
+        <div>
+            <button id="authBtn" class="btn" onclick="openModal()">Ro'yxatdan o'tish</button>
+            <div id="userBadge" class="user-badge">
+                <i class="fa-solid fa-user-check" style="color: var(--neon-green);"></i>
+                <span id="userNameDisplay">Foydalanuvchi</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>KUCHLI TANA, <span>YANGI HAYOT</span> BOSHLANG</h1>
+        <p>Zamonaviy trenajyorlar, tajribali murabbiylar va qulay elektron navbat tizimiga ega premium fitnes klub.</p>
+        <div>
+            <a href="#memberships" class="btn" style="margin-right: 12px;">Abonement tanlash</a>
+            <a href="#queue" class="btn btn-outline">Navbatga yozilish</a>
+        </div>
+    </section>
+
+    <!-- Zones -->
+    <section id="zones">
+        <h2 class="section-title">Bizning <span>Zallarimiz</span></h2>
+        <p class="section-subtitle">Har bir bo'lim ustiga bosib, uning ichki qismlari va imkoniyatlari bilan tanishing</p>
+        <div class="grid-4">
+            <div class="zone-card" onclick="openZoneModal('cardio')">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" alt="Kardio">
+                <div class="zone-card-body">
+                    <h3>Kardio zona</h3>
+                    <p>Eng so'nggi yugurish yo'lakchalari, ellipslar va velotrenajyorlar.</p>
+                    <div class="zone-enter-link">Ichiga kirish <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="zone-card" onclick="openZoneModal('strength')">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Kuch mashqlari">
+                <div class="zone-card-body">
+                    <h3>Kuch mashg'ulotlari</h3>
+                    <p>Professional shtangalar, gantellar va erkin vaznlar majmuasi.</p>
+                    <div class="zone-enter-link">Ichiga kirish <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="zone-card" onclick="openZoneModal('yoga')">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Yoga">
+                <div class="zone-card-body">
+                    <h3>Yoga & Stretching</h3>
+                    <p>Tinch muhitda moslashuvchanlik va nafas mashg'ulotlari.</p>
+                    <div class="zone-enter-link">Ichiga kirish <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="zone-card" onclick="openZoneModal('spa')">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80" alt="SPA">
+                <div class="zone-card-body">
+                    <h3>Basseyn & SPA</h3>
+                    <p>Mashg'ulotdan so'ng tiklanish uchun issiq sauna va basseyn.</p>
+                    <div class="zone-enter-link">Ichiga kirish <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone Detail Modal -->
+    <div id="zoneModal" class="modal" onclick="if(event.target === this) closeZoneModal()">
+        <div class="zone-modal-content">
+            <span class="close-modal" onclick="closeZoneModal()">&times;</span>
+            <div id="zoneModalBanner" class="zone-modal-banner">
+                <h2 id="zoneModalTitle">Zal nomi</h2>
+            </div>
+            <div class="zone-modal-body">
+                <p id="zoneModalDesc" class="zone-desc"></p>
+                <div class="sub-sections-title"><i class="fa-solid fa-layer-group"></i> Ichki bo'limlar va imkoniyatlar:</div>
+                <div id="zoneSubSections" class="sub-sections-grid"></div>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button id="zoneBookBtn" class="btn">Shu zalga navbat olish</button>
+                    <button class="btn btn-outline" onclick="closeZoneModal()">Orqaga qaytish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memberships -->
+    <section id="memberships" style="background: #0d0d10;">
+        <h2 class="section-title">Qulay <span>Abonementlar</span></h2>
+        <p class="section-subtitle">O'zingizga mos tarifni tanlang va darhol boshlang</p>
+        <div class="grid-4">
+            <div class="pricing-card">
+                <h3>STANDART</h3>
+                <div class="price">350 000 <span>so'm / oy</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> Kardio va Kuch zali</li>
+                    <li><i class="fa-solid fa-check"></i> 08:00 - 17:00 gacha kirish</li>
+                    <li><i class="fa-solid fa-check"></i> Kiyinish xonasi va dush</li>
+                    <li><i class="fa-solid fa-xmark" style="color: #555;"></i> Basseyn va SPA</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="selectPlan('Standart - 350 000 so\'m')">Tanlash</button>
+            </div>
+
+            <div class="pricing-card popular">
+                <span class="badge">Eng ommabop</span>
+                <h3>PRO</h3>
+                <div class="price">550 000 <span>so'm / oy</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> Barcha zallarga cheksiz kirish</li>
+                    <li><i class="fa-solid fa-check"></i> 06:00 - 23:00 gacha kirish</li>
+                    <li><i class="fa-solid fa-check"></i> Guruh mashg'ulotlari (Yoga)</li>
+                    <li><i class="fa-solid fa-check"></i> Basseyn va sauna</li>
+                </ul>
+                <button class="btn" style="width: 100%;" onclick="selectPlan('Pro - 550 000 so\'m')">Tanlash</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>VIP</h3>
+                <div class="price">950 000 <span>so'm / oy</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> Barcha PRO imkoniyatlari</li>
+                    <li><i class="fa-solid fa-check"></i> Shaxsiy murabbiy (8 ta dars)</li>
+                    <li><i class="fa-solid fa-check"></i> Ovqatlanish dasturi</li>
+                    <li><i class="fa-solid fa-check"></i> Shaxsiy shkaf va sochiq</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="selectPlan('VIP - 950 000 so\'m')">Tanlash</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>YILLIK</h3>
+                <div class="price">4 500 000 <span>so'm / yil</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> 12 oy davomida to'liq kirish</li>
+                    <li><i class="fa-solid fa-check"></i> 2 oy muzlatish imkoniyati</li>
+                    <li><i class="fa-solid fa-check"></i> Basseyn, Sauna va SPA</li>
+                    <li><i class="fa-solid fa-check"></i> Do'stingiz uchun 5 ta mehmon viziti</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="selectPlan('Yillik - 4 500 000 so\'m')">Tanlash</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Electronic Queue -->
+    <section id="queue">
+        <h2 class="section-title">Elektron <span>Navbat</span></h2>
+        <p class="section-subtitle">Vaqtingizni tejang — mashg'ulot va murabbiyni oldindan band qiling</p>
+        <div class="queue-container">
+            <form id="queueForm" onsubmit="bookQueue(event)">
+                <div class="form-group">
+                    <label>Mashg'ulot turi</label>
+                    <select id="workoutType" required>
+                        <option value="Kuch mashg'uloti (Zal)">Kuch mashg'uloti (Zal)</option>
+                        <option value="Kardio & CrossFit">Kardio & CrossFit</option>
+                        <option value="Yoga & Stretching">Yoga & Stretching</option>
+                        <option value="Basseyn & SPA">Basseyn & SPA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Murabbiy</label>
+                    <select id="trainerSelect" required>
+                        <option value="Jasur Karimov (Bodibilding)">Jasur Karimov (Bodibilding)</option>
+                        <option value="Madina Aliyeva (Yoga / Fitnes)">Madina Aliyeva (Yoga / Fitnes)</option>
+                        <option value="Sardor Toshmatov (CrossFit)">Sardor Toshmatov (CrossFit)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sana</label>
+                    <input type="date" id="queueDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Vaqt</label>
+                    <select id="queueTime" required>
+                        <option value="08:00">08:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:30">20:30</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Navbat olish</button>
+            </form>
+
+            <div>
+                <h3 style="margin-bottom: 20px;">Faol navbatlarim</h3>
+                <div id="queueList" class="queue-list">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Hozircha faol navbatlar yo'q. Chap tomondagi forma orqali yoziling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;">Ro'yxatdan <span style="color: var(--neon-green);">o'tish</span></h2>
+            <form onsubmit="registerUser(event)">
+                <div class="form-group">
+                    <label>Ism va Familiya</label>
+                    <input type="text" id="fullName" placeholder="Masalan: Azizbek Alimov" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label>Tanlangan abonement</label>
+                    <select id="selectedPlan">
+                        <option value="Standart - 350 000 so'm">Standart - 350 000 so'm</option>
+                        <option value="Pro - 550 000 so'm">Pro - 550 000 so'm</option>
+                        <option value="VIP - 950 000 so'm">VIP - 950 000 so'm</option>
+                        <option value="Yillik - 4 500 000 so'm">Yillik - 4 500 000 so'm</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 APEX FIT CLUB. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        const zonesData = {
+            cardio: {
+                title: "Kardio zona",
+                queueValue: "Kardio & CrossFit",
+                image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80",
+                desc: "Chidamlilikni oshirish va ortiqcha vazndan xalos bo'lish uchun eng zamonaviy kardio uskunalari bilan jihozlangan keng zal.",
+                subSections: [
+                    {
+                        icon: "fa-person-running",
+                        title: "Yugurish yo'lakchalari",
+                        text: "12 ta amortizatsiyali professional Technogym yugurish yo'lakchasi, pulsomert va virtual marshrutlar bilan."
+                    },
+                    {
+                        icon: "fa-bicycle",
+                        title: "Spinning & Velotrenajyorlar",
+                        text: "Yüksek intensivlikdagi guruh darslari uchun alohida velozona va zamonaviy spinn-bayklar."
+                    },
+                    {
+                        icon: "fa-fire",
+                        title: "HIIT va CrossFit burchagi",
+                        text: "AirBike, eshkak eshish trenajyorlari (Rowing) va tezkor yog' yoqish dasturlari."
+                    },
+                    {
+                        icon: "fa-heart-pulse",
+                        title: "Ellips va Stepperlar",
+                        text: "Bo'g'imlarga ortiqcha yuklamasiz chidamlilikni rivojlantiruvchi uskuna va ekranlar."
+                    }
+                ]
+            },
+            strength: {
+                title: "Kuch mashg'ulotlari",
+                queueValue: "Kuch mashg'uloti (Zal)",
+                image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80",
+                desc: "Mushak massasini yig'ish va kuch ko'rsatkichlarini oshirish uchun mo'ljallangan professional erkin vaznlar va blokli trenajyorlar majmuasi.",
+                subSections: [
+                    {
+                        icon: "fa-dumbbell",
+                        title: "Erkin vaznlar zonasi",
+                        text: "1 kg dan 60 kg gacha bo'lgan gantellar qatori, olimpiya shtangalari va sozlanuvchi skameykalar."
+                    },
+                    {
+                        icon: "fa-cogs",
+                        title: "Blokli trenajyorlar",
+                        text: "Har bir mushak guruhini aniq va xavfsiz ishlash uchun Hammer Strength va Life Fitness uskunalari."
+                    },
+                    {
+                        icon: "fa-shield-halved",
+                        title: "Powerlifting maydonchasi",
+                        text: "Kuchli squat rack, jim o'tirish va deadlift uchun rezina qoplamali 3 ta professional pomost."
+                    },
+                    {
+                        icon: "fa-user-tie",
+                        title: "Shaxsiy murabbiylar",
+                        text: "Texnikani to'g'ri qo'yish va natijaga tezroq erishish uchun tajribali trenerlar nazorati."
+                    }
+                ]
+            },
+            yoga: {
+                title: "Yoga & Stretching",
+                queueValue: "Yoga & Stretching",
+                image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
+                desc: "Shovqindan holi, tabiiy yorug'lik tushadigan tinch va shinam studiya. Tana moslashuvchanligi va ruhiy muvozanat uchun ideal joy.",
+                subSections: [
+                    {
+                        icon: "fa-spa",
+                        title: "Hatha va Vinyasa Yoga",
+                        text: "Nafas olish texnikasi va mushaklarni chuqur cho'zish orqali stressdan xalos bo'lish darslari."
+                    },
+                    {
+                        icon: "fa-person-walking",
+                        title: "Pilates & Posture",
+                        text: "Umurtqa pog'onasi salomatligi, bel og'riqlarini kamaytirish va qomatni tekislash mashqlari."
+                    },
+                    {
+                        icon: "fa-wind",
+                        title: "Meditatsiya xonasi",
+                        text: "Darsdan so'ng tinch musiqa va aromaterapiya muhitida dam olish hududi."
+                    },
+                    {
+                        icon: "fa-calendar-check",
+                        title: "Guruh jadvali",
+                        text: "Har kuni ertalab soat 08:00 da va kechqurun 19:00 da tajribali murabbiylar bilan mashg'ulotlar."
+                    }
+                ]
+            },
+            spa: {
+                title: "Basseyn & SPA",
+                queueValue: "Basseyn & SPA",
+                image: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=80",
+                desc: "Og'ir mashg'ulotlardan so'ng mushaklarni tez tiklash va to'liq hordiq chiqarish uchun yaratilgan zamonaviy suv va issiqlik majmuasi.",
+                subSections: [
+                    {
+                        icon: "fa-water-ladder",
+                        title: "25 metrlik basseyn",
+                        text: "Har doim toza, filtrlangan va +28°C haroratda saqlanuvchi 4 yo'lakli suzish havzasi."
+                    },
+                    {
+                        icon: "fa-temperature-high",
+                        title: "Fin saunasi va Turk hammomi",
+                        text: "Qon aylanishini yaxshilovchi issiq quruq sauna va nam bug'li hammom."
+                    },
+                    {
+                        icon: "fa-droplet",
+                        title: "Gidromassaj va Jakuzi",
+                        text: "Mushaklardagi charchoq va taranglikni bir zumda oluvchi issiq jakuzi zonasi."
+                    },
+                    {
+                        icon: "fa-hand-sparkles",
+                        title: "Massaj kabineti",
+                        text: "Sport, klassik va tiklovchi massaj xizmatlari professional mutaxassislar tomonidan."
+                    }
+                ]
+            }
+        };
+
+        function openZoneModal(zoneKey) {
+            const data = zonesData[zoneKey];
+            if (!data) return;
+
+            document.getElementById('zoneModalTitle').innerText = data.title;
+            document.getElementById('zoneModalDesc').innerText = data.desc;
+            document.getElementById('zoneModalBanner').style.backgroundImage = `url('${data.image}')`;
+
+            const subContainer = document.getElementById('zoneSubSections');
+            subContainer.innerHTML = data.subSections.map(sub => `
+                <div class="sub-card">
+                    <i class="fa-solid ${sub.icon}"></i>
+                    <h4>${sub.title}</h4>
+                    <p>${sub.text}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('zoneBookBtn').onclick = function() {
+                document.getElementById('workoutType').value = data.queueValue;
+                closeZoneModal();
+                document.getElementById('queue').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            document.getElementById('zoneModal').classList.add('active');
+        }
+
+        function closeZoneModal() {
+            document.getElementById('zoneModal').classList.remove('active');
+        }
+
+        let queues = [];
+
+        function openModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function selectPlan(planName) {
+            document.getElementById('selectedPlan').value = planName;
+            openModal();
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const plan = document.getElementById('selectedPlan').value;
+
+            document.getElementById('authBtn').style.display = 'none';
+            document.getElementById('userBadge').style.display = 'flex';
+            document.getElementById('userNameDisplay').innerText = name;
+
+            closeModal();
+            alert(`Tabriklaymiz, ${name}! Siz "${plan}" tarifi bilan muvaffaqiyatli ro'yxatdan o'tdingiz.`);
+        }
+
+        function bookQueue(event) {
+            event.preventDefault();
+            const type = document.getElementById('workoutType').value;
+            const trainer = document.getElementById('trainerSelect').value;
+            const date = document.getElementById('queueDate').value;
+            const time = document.getElementById('queueTime').value;
+            const queueNumber = 'APX-' + Math.floor(100 + Math.random() * 900);
+
+            queues.push({ id: queueNumber, type, trainer, date, time });
+            renderQueues();
+        }
+
+        function deleteQueue(index) {
+            queues.splice(index, 1);
+            renderQueues();
+        }
+
+        function renderQueues() {
+            const list = document.getElementById('queueList');
+            if (queues.length === 0) {
+                list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Hozircha faol navbatlar yo'q. Chap tomondagi forma orqali yoziling.</p>`;
+                return;
+            }
+
+            list.innerHTML = queues.map((q, index) => `
+                <div class="queue-item">
+                    <div>
+                        <div class="queue-id">${q.id}</div>
+                        <div style="font-weight: 600; margin: 4px 0;">${q.type}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                            <i class="fa-solid fa-user-tie"></i> ${q.trainer} <br>
+                            <i class="fa-solid fa-calendar-day"></i> ${q.date} | ${q.time}
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteQueue(${index})">Bekor qilish</button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
